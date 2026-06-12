@@ -1,0 +1,905 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediarFam · Centro de Mediación Familiar — Legalfam</title>
+<link rel="icon" type="image/png" href="logo-mediarfam.png" />
+<link rel="apple-touch-icon" href="logo-mediarfam.png" />
+<meta name="description" content="MediarFam, centro de mediación familiar de Legalfam. Resolvemos conflictos familiares fuera del tribunal con acuerdos que tienen el mismo valor que una sentencia." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0d2438;
+    --navy-700:#143350;
+    --navy-600:#1c4a6e;
+    --ink:#102a43;
+    --gold:#c69749;
+    --gold-soft:#e3c98a;
+    --cream:#f7f3ec;
+    --cream-2:#fbf8f2;
+    --sage:#5b7a6e;
+    --sage-soft:#dde7e2;
+    --text:#33404d;
+    --muted:#6b7783;
+    --line:rgba(13,36,56,.10);
+    --shadow:0 24px 60px -28px rgba(13,36,56,.45);
+    --radius:20px;
+    --max:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;color:var(--navy);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:'Inter';font-weight:600;font-size:.78rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.6rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:.95rem;
+    padding:.95rem 1.7rem;border-radius:100px;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-gold{background:var(--gold);color:#1a1407;box-shadow:0 14px 30px -12px rgba(198,151,73,.7)}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 38px -12px rgba(198,151,73,.8)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--navy);transform:translateY(-3px)}
+  .btn-light{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn-light:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:18px 0;
+  }
+  header.nav.scrolled{
+    background:rgba(247,243,236,.85);backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line);padding:11px 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:'Fraunces';font-weight:600;font-size:1.35rem;color:var(--navy)}
+  .brand .mark{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--navy),var(--navy-700));color:var(--gold-soft);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 20px -10px rgba(13,36,56,.6);
+  }
+  .brand .mark svg{width:23px;height:23px}
+  .brand .mark-logo{width:46px;height:46px;border-radius:50%;object-fit:cover;
+    box-shadow:0 8px 20px -10px rgba(13,36,56,.6), 0 0 0 1px rgba(198,151,73,.35)}
+  header.nav.scrolled .brand .mark-logo{width:40px;height:40px;transition:width .35s,height .35s}
+  .brand small{display:block;font-family:'Inter';font-weight:500;font-size:.62rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--text);position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:1.2rem}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+  .menu-btn span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:170px 0 90px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(1100px 520px at 78% -8%, rgba(198,151,73,.16), transparent 60%),
+      radial-gradient(900px 600px at -5% 25%, rgba(91,122,110,.14), transparent 55%);
+  }
+  /* full-screen background video */
+  .hero.has-video{background:linear-gradient(160deg,#0a1b2b,#102a43);isolation:isolate}
+  .hero-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+    animation:heroZoom 24s ease-in-out infinite alternate;will-change:transform}
+  @keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+  /* overlay: keeps the left text legible while letting the video clearly show through */
+  .hero-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(100deg,rgba(8,22,36,.72) 0%,rgba(10,27,43,.42) 48%,rgba(13,36,56,.20) 100%),
+      radial-gradient(140% 130% at 12% 25%, transparent 46%, rgba(8,22,36,.42) 100%),
+      linear-gradient(0deg,rgba(8,22,36,.55),transparent 32%)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+  .hero.has-video .hero-grid{position:relative;z-index:2}
+  .hero h1{font-size:clamp(2.6rem,5.2vw,4.05rem);margin:1.4rem 0 1.3rem}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+  .hero p.lead{font-size:1.16rem;color:var(--muted);max-width:33ch;margin-bottom:2.1rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.6rem}
+  .hero-stats{display:flex;gap:2.4rem;flex-wrap:wrap}
+  .hero-stats .num{font-family:'Fraunces';font-size:2rem;color:var(--navy);font-weight:600;line-height:1}
+  .hero-stats .lbl{font-size:.82rem;color:var(--muted);margin-top:.35rem;max-width:16ch}
+  /* light text variant when video background is active */
+  .hero.has-video h1{color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+  .hero.has-video p.lead{color:#dde6ee;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+  /* glass card lets the moving video show through */
+  .hero.has-video .hero-card{background:linear-gradient(160deg,rgba(13,36,56,.60),rgba(10,27,43,.46));
+    -webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);
+    border:1px solid rgba(255,255,255,.14)}
+  .hero.has-video .hero-stats .num{color:#fff}
+  .hero.has-video .hero-stats .lbl{color:#9fb1c1}
+  .hero.has-video .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+  .hero.has-video .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .hero.has-video .hero-stats{border-top:1px solid rgba(255,255,255,.12);padding-top:1.7rem}
+  /* subtle play indicator chip */
+  .video-chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;
+    font-size:.78rem;letter-spacing:.04em;color:#9fb1c1}
+  .video-chip .live{width:8px;height:8px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 0 rgba(198,151,73,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,151,73,.55)}70%{box-shadow:0 0 0 9px rgba(198,151,73,0)}100%{box-shadow:0 0 0 0 rgba(198,151,73,0)}}
+
+  /* hero visual card */
+  .hero-visual{position:relative}
+  .hero-card{
+    background:linear-gradient(160deg,var(--navy),var(--navy-700));
+    border-radius:28px;padding:38px 34px;color:#eef3f7;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero-card::after{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;
+    background:radial-gradient(circle,rgba(198,151,73,.4),transparent 70%)}
+  .hero-card .tag{display:inline-flex;gap:.5rem;align-items:center;font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-soft);font-weight:600}
+  .hero-card h3{color:#fff;font-size:1.5rem;margin:.9rem 0 1.4rem;font-weight:600}
+  .hc-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+  .hc-list li{display:flex;gap:.85rem;align-items:flex-start;font-size:.96rem;color:#d4dde6}
+  .hc-list .ic{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(198,151,73,.18);
+    display:grid;place-items:center;color:var(--gold-soft)}
+  .hc-list .ic svg{width:15px;height:15px}
+  .hero-badge{
+    position:absolute;bottom:-26px;left:-26px;background:var(--cream-2);border:1px solid var(--line);
+    border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow);
+  }
+  .hero-badge .av{width:42px;height:42px;border-radius:50%;background:var(--sage-soft);color:var(--sage);
+    display:grid;place-items:center;font-family:'Fraunces';font-weight:600}
+  .hero-badge .av-logo{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+  .hero-seal{position:absolute;top:-34px;right:-22px;width:108px;height:108px;border-radius:50%;
+    object-fit:cover;box-shadow:0 18px 40px -16px rgba(13,36,56,.6), 0 0 0 5px var(--cream);
+    z-index:3;animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .hero-badge b{display:block;font-size:.95rem;color:var(--navy);font-family:'Fraunces'}
+  .hero-badge span{font-size:.78rem;color:var(--muted)}
+
+  /* trust strip */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-2)}
+  .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:22px 0;flex-wrap:wrap}
+  .trust span{font-size:.82rem;letter-spacing:.04em;color:var(--muted);font-weight:500}
+  .trust .pill{display:inline-flex;gap:.5rem;align-items:center;color:var(--navy);font-weight:600;font-size:.9rem}
+  .trust .pill svg{width:17px;height:17px;color:var(--gold)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:640px;margin-bottom:54px}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,3.8vw,2.85rem);margin:1rem 0 1.1rem}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-copy p{margin-bottom:1.1rem;color:var(--text);font-size:1.05rem}
+  .about-copy p strong{color:var(--navy)}
+  .quote-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:40px;position:relative;
+    box-shadow:0 30px 60px -40px rgba(13,36,56,.5);
+  }
+  .quote-card .qm{font-family:'Fraunces';font-size:4.5rem;color:var(--gold-soft);line-height:.6;height:38px}
+  .quote-card blockquote{font-family:'Fraunces';font-size:1.45rem;color:var(--navy);line-height:1.35;margin:.6rem 0 1.6rem;font-weight:500}
+  .quote-card cite{font-style:normal;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:.6rem}
+  .quote-card cite b{color:var(--navy)}
+
+  /* benefits vs juicio */
+  .benefits{background:var(--navy);color:#e7eef3;position:relative;overflow:hidden}
+  .benefits::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(800px 400px at 85% 0,rgba(198,151,73,.14),transparent 60%)}
+  .benefits .sec-head h2{color:#fff}
+  .benefits .sec-head p{color:#aebcc9}
+  .benefits .eyebrow{color:var(--gold-soft)}
+  .benefits .eyebrow::before{background:var(--gold-soft)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:26px;position:relative;z-index:1}
+  .compare-col{border-radius:var(--radius);padding:34px 32px}
+  .col-med{background:linear-gradient(160deg,rgba(198,151,73,.16),rgba(198,151,73,.05));
+    border:1px solid rgba(198,151,73,.35)}
+  .col-jui{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
+  .compare-col h3{color:#fff;font-size:1.35rem;display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
+  .compare-col h3 .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+  .col-med .dot{background:var(--gold);color:#1a1407}
+  .col-jui .dot{background:rgba(255,255,255,.1);color:#9fb0bf}
+  .compare-col ul{list-style:none;display:flex;flex-direction:column;gap:1rem}
+  .compare-col li{display:flex;gap:.8rem;font-size:.98rem;color:#cdd8e1;align-items:flex-start}
+  .compare-col li svg{flex:none;width:19px;height:19px;margin-top:2px}
+  .col-med li svg{color:var(--gold-soft)}
+  .col-jui li svg{color:#7c8b99}
+
+  /* obligatoria */
+  .oblig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ocard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 30px;
+    transition:transform .3s ease, box-shadow .3s ease}
+  .ocard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .ocard .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:1.2rem;
+    background:var(--sage-soft);color:var(--sage)}
+  .ocard .ic svg{width:26px;height:26px}
+  .ocard h3{font-size:1.25rem;margin-bottom:.6rem}
+  .ocard p{font-size:.96rem;color:var(--muted)}
+  .oblig-note{margin-top:34px;background:var(--cream-2);border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:14px;padding:22px 26px;font-size:.98rem;color:var(--text)}
+  .oblig-note strong{color:var(--navy)}
+
+  /* materias two columns */
+  .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .mat-col{border-radius:var(--radius);padding:38px 34px;border:1px solid var(--line)}
+  .mat-yes{background:#fff}
+  .mat-no{background:var(--cream-2)}
+  .mat-col h3{font-size:1.35rem;display:flex;align-items:center;gap:.7rem;margin-bottom:1.6rem}
+  .mat-col h3 .b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .mat-yes .b{background:rgba(91,122,110,.16);color:var(--sage)}
+  .mat-no .b{background:rgba(198,151,73,.18);color:#a87c2b}
+  .mat-list{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+  .mat-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem;color:var(--text);
+    padding-bottom:.85rem;border-bottom:1px dashed var(--line)}
+  .mat-list li:last-child{border-bottom:none;padding-bottom:0}
+  .mat-list svg{flex:none;width:18px;height:18px;margin-top:3px}
+  .mat-yes svg{color:var(--sage)}
+  .mat-no svg{color:#b88a3a}
+
+  /* proceso timeline */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .timeline::before{content:"";position:absolute;top:31px;left:8%;right:8%;height:2px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--sage-soft));z-index:0}
+  .tstep{position:relative;z-index:1;text-align:center}
+  .tstep .n{width:64px;height:64px;border-radius:50%;margin:0 auto 1.3rem;display:grid;place-items:center;
+    font-family:'Fraunces';font-size:1.4rem;font-weight:600;color:#1a1407;background:var(--gold);
+    box-shadow:0 0 0 8px var(--cream), 0 14px 30px -12px rgba(198,151,73,.7)}
+  .tstep h3{font-size:1.12rem;margin-bottom:.5rem}
+  .tstep p{font-size:.92rem;color:var(--muted)}
+
+  /* costos */
+  .cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  /* ---------- IMAGE FRAMES ---------- */
+  .img-frame{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .img-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .img-frame:hover img{transform:scale(1.06)}
+  .img-frame::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 45%,rgba(13,36,56,.42));pointer-events:none}
+  .img-frame .cap{position:absolute;left:22px;bottom:18px;z-index:2;color:#fff;
+    display:flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:500}
+  .img-frame .cap svg{width:18px;height:18px;color:var(--gold-soft)}
+  /* clip-reveal animation for images — clip-path goes on the inner <img> so the
+     observed frame keeps full geometry (clip-path on the observed box collapses
+     the IntersectionObserver ratio to 0 and the reveal never fires) */
+  .clip-reveal img{clip-path:inset(0 0 100% 0);transform:scale(1.08);
+    transition:clip-path 1.05s cubic-bezier(.2,.8,.2,1), transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  .clip-reveal.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+
+  /* about media stack */
+  .about-media{position:relative}
+  .about-media .img-frame{aspect-ratio:4/3.4}
+  .about-media .float-badge{position:absolute;right:-18px;bottom:-22px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:.8rem;z-index:3}
+  .about-media .float-badge .n{font-family:'Fraunces';font-size:1.6rem;color:var(--navy);font-weight:600;line-height:1}
+  .about-media .float-badge span{font-size:.76rem;color:var(--muted);max-width:13ch;display:block}
+
+  /* proceso media */
+  .proceso-media{margin-bottom:54px}
+  .proceso-media .img-frame{aspect-ratio:21/7}
+  @media(max-width:680px){.proceso-media .img-frame{aspect-ratio:16/10}}
+
+  /* ---------- PARALLAX BAND ---------- */
+  .parallax{position:relative;padding:128px 0;background-image:url('img/familia-atardecer.jpg');
+    background-size:cover;background-position:center 35%;background-attachment:fixed;overflow:hidden}
+  .parallax-overlay{position:absolute;inset:0;
+    background:linear-gradient(120deg,rgba(10,27,43,.92),rgba(13,36,56,.62) 55%,rgba(13,36,56,.35))}
+  .parallax-inner{position:relative;z-index:1;max-width:620px;color:#fff}
+  .parallax-inner h2{color:#fff;font-size:clamp(2rem,3.6vw,2.8rem);margin:1rem 0 1.1rem}
+  .parallax-inner p{color:#d6e0e9;font-size:1.1rem;margin-bottom:2rem}
+  @media(max-width:820px){.parallax{background-attachment:scroll}}
+
+  /* faq */
+  .faq-wrap{max-width:820px;margin:0 auto}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;transition:box-shadow .3s}
+  .faq-item.open{box-shadow:var(--shadow)}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:22px 26px;cursor:pointer}
+  .faq-q h3{font-size:1.1rem}
+  .faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cream);
+    display:grid;place-items:center;transition:.35s;color:var(--navy)}
+  .faq-item.open .chev{transform:rotate(45deg);background:var(--gold);color:#1a1407}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .faq-a p{padding:0 26px 24px;color:var(--muted);font-size:.99rem}
+
+  /* CTA */
+  .cta{padding:0 0 110px}
+  .cta-box{background:linear-gradient(155deg,var(--navy),var(--navy-700));border-radius:32px;
+    padding:72px 64px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .cta-box::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 360px at 90% 10%,rgba(198,151,73,.22),transparent 60%),
+    radial-gradient(600px 300px at 0 100%,rgba(91,122,110,.25),transparent 60%)}
+  .cta-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .cta-box h2{color:#fff;font-size:clamp(2rem,3.6vw,2.7rem);margin:1rem 0 1rem}
+  .cta-box p{color:#b9c6d2;font-size:1.08rem;margin-bottom:2rem;max-width:42ch}
+  .cta-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .cta-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px}
+  .cta-card h4{color:#fff;font-size:1.1rem;margin-bottom:1.2rem}
+  .cta-info{display:flex;flex-direction:column;gap:1rem}
+  .cta-info div{display:flex;gap:.8rem;align-items:center;font-size:.95rem;color:#cdd8e1}
+  .cta-info .ic{width:40px;height:40px;border-radius:11px;background:rgba(198,151,73,.16);
+    display:grid;place-items:center;color:var(--gold-soft);flex:none}
+  .cta-info .ic svg{width:18px;height:18px}
+
+  /* footer */
+  footer{background:#0a1b2b;color:#9fb0bf;padding:70px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.08)}
+  footer .brand{color:#fff}
+  footer .brand small{color:#7c8b99}
+  .foot-about{font-size:.92rem;margin-top:1.2rem;max-width:34ch;color:#8595a4}
+  .foot-col h5{color:#fff;font-family:'Inter';font-weight:600;font-size:.82rem;letter-spacing:.12em;
+    text-transform:uppercase;margin-bottom:1.1rem}
+  .foot-col a{display:block;font-size:.92rem;margin-bottom:.7rem;color:#9fb0bf;transition:color .25s}
+  .foot-col a:hover{color:var(--gold-soft)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;flex-wrap:wrap;gap:1rem;font-size:.84rem}
+  .foot-bottom .legal{color:#6b7b8a}
+  .foot-bottom .by{display:flex;align-items:center;gap:.5rem}
+  .foot-bottom .by b{color:var(--gold-soft);font-family:'Fraunces';font-weight:600}
+
+  /* reveal anim */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== PREMIUM ENHANCEMENTS ===== */
+  /* scroll progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--gold),var(--gold-soft));box-shadow:0 0 12px rgba(198,151,73,.6);
+    transition:width .1s linear}
+
+  /* section anchor offset for the fixed nav */
+  section[id], div[id].trust{scroll-margin-top:84px}
+
+  /* scrollspy active nav link */
+  .nav-links a.active{color:var(--navy)}
+  .nav-links a.active::after{width:100%}
+
+  /* gold sweep shine on primary buttons */
+  .btn-gold{position:relative;overflow:hidden}
+  .btn-gold::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-18deg);transition:left .7s ease}
+  .btn-gold:hover::after{left:140%}
+
+  /* hero headline animated underline accent on the emphasised word */
+  .hero h1 em{position:relative;display:inline-block}
+  .hero h1 em::after{content:"";position:absolute;left:0;bottom:.06em;width:100%;height:.10em;border-radius:3px;
+    background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;
+    transition:transform 1s cubic-bezier(.2,.8,.2,1) .6s}
+  .hero.has-video.lit h1 em::after{transform:scaleX(1)}
+
+  /* card lift + top accent line for obligatoria & materias cards */
+  .ocard,.mat-col{position:relative;overflow:hidden}
+  .ocard::before,.mat-col::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:left;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .ocard:hover::before,.mat-col:hover::before{transform:scaleX(1)}
+  .mat-col{transition:transform .35s ease, box-shadow .35s ease}
+  .mat-col:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .ocard .ic,.mat-col h3 .b{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .ocard:hover .ic{transform:translateY(-4px) rotate(-4deg) scale(1.06)}
+
+  /* faq hover affordance */
+  .faq-item{transition:box-shadow .3s, transform .3s, border-color .3s}
+  .faq-item:hover{border-color:var(--gold-soft);transform:translateX(4px)}
+
+  /* timeline line draws in, steps pop sequentially */
+  .timeline::after{content:"";position:absolute;top:31px;left:8%;width:0;height:2px;z-index:0;
+    background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+    transition:width 1.3s cubic-bezier(.3,.8,.3,1) .2s}
+  .timeline.drawn::after{width:84%}
+  .timeline.drawn .tstep{animation:stepIn .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .timeline.drawn .tstep:nth-child(1){animation-delay:.15s}
+  .timeline.drawn .tstep:nth-child(2){animation-delay:.4s}
+  .timeline.drawn .tstep:nth-child(3){animation-delay:.65s}
+  .timeline.drawn .tstep:nth-child(4){animation-delay:.9s}
+  @keyframes stepIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .tstep .n{transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease}
+  .tstep:hover .n{transform:translateY(-5px) scale(1.07)}
+
+  /* trust pill subtle hover */
+  .trust .pill{transition:transform .3s ease}
+  .trust .pill:hover{transform:translateY(-2px)}
+
+  /* gentle float for the hero seal already animated; add depth on hover of card */
+  .hero-card{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .hero-visual:hover .hero-card{transform:translateY(-4px)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .clip-reveal img{clip-path:none;transform:none}
+  }
+
+  /* responsive */
+  @media(max-width:980px){
+    .hero-grid,.about-grid,.compare,.mat-grid,.cost-grid,.cta-grid{grid-template-columns:1fr}
+    .oblig-grid{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr 1fr}
+    .timeline::before{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-visual{margin-top:30px}
+    .nav-links{display:none}
+    .menu-btn{display:flex}
+    .cta-box{padding:48px 30px}
+  }
+  @media(max-width:560px){
+    .timeline{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .hero{padding:140px 0 70px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#inicio" class="brand">
+      <img class="mark-logo" src="logo-mediarfam.png" alt="Logo MediarFam — Centro de Mediación" />
+      <span>MediarFam<small>Por Legalfam</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#mediacion">Qué es</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#materias">Materias</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-gold">Agendar sesión</a>
+      <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero has-video" id="inicio">
+  <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="img/familia-atardecer.jpg">
+    <source src="img/portada.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Centro de Mediación Familiar</span>
+      <h1>Acuerdos que nacen del <em>entendimiento</em>, no del conflicto.</h1>
+      <p class="lead">En MediarFam ayudamos a tu familia a resolver sus diferencias fuera del tribunal, con la seriedad y el respaldo jurídico de Legalfam.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-gold">Inicia tu mediación
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#mediacion" class="btn btn-ghost">Cómo funciona</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num" data-count="60">0</div><div class="lbl">días para lograr un acuerdo</div></div>
+        <div><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">confidencial e imparcial</div></div>
+        <div><div class="num">=</div><div class="lbl">mismo valor que una sentencia</div></div>
+      </div>
+      <div class="video-chip"><span class="live"></span>Mediación familiar con respaldo Legalfam</div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <img class="hero-seal" src="logo-mediarfam.png" alt="Sello MediarFam · Centro de Mediación" />
+      <div class="hero-card">
+        <span class="tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mediación con respaldo legal
+        </span>
+        <h3>Una salida más humana al conflicto familiar</h3>
+        <ul class="hc-list">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Un tercero imparcial guía el diálogo entre las partes.</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>La solución surge de ustedes, no de una sentencia impuesta.</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>El acuerdo se aprueba ante el Tribunal de Familia.</li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ahorra el tiempo, el costo y el desgaste de un juicio.</li>
+        </ul>
+      </div>
+      <div class="hero-badge">
+        <img class="av-logo" src="logo-mediarfam.png" alt="MediarFam" />
+        <div><b>Mediadores acreditados</b><span>Registro del Ministerio de Justicia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-inner">
+    <span>Respaldados por el ecosistema jurídico de Legalfam</span>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke-linecap="round" stroke-linejoin="round"/></svg>Procedimiento voluntario</span>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke-linecap="round" stroke-linejoin="round"/></svg>Mediadores imparciales</span>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke-linecap="round" stroke-linejoin="round"/></svg>Aprobación judicial del acuerdo</span>
+  </div>
+</div>
+
+<!-- ABOUT / QUE ES -->
+<section id="mediacion">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">¿Qué es la mediación familiar?</span>
+      <div class="sec-head" style="margin-bottom:24px">
+        <h2>Un sistema de resolución de conflictos a la medida de tu familia</h2>
+      </div>
+      <p>La <strong>mediación familiar</strong> es un sistema de resolución de conflictos al que llegan las partes, ayudadas por un tercero imparcial llamado <strong>mediador familiar</strong>.</p>
+      <p>El mediador las ayuda a obtener una solución que surja de ellas mismas, a través de sesiones realizadas <strong>fuera del tribunal</strong>, en un ambiente que favorece el entendimiento.</p>
+      <p>Es un <strong>procedimiento voluntario</strong>. Sin embargo, respecto de algunas materias la ley exige someterse a ella en forma previa a la demanda judicial. El acuerdo alcanzado debe ser sometido a un paso final de <strong>aprobación del Tribunal de Familia</strong>.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-media" style="margin-bottom:34px">
+        <div class="img-frame clip-reveal">
+          <img src="img/familia-feliz.jpg" alt="Familia reunida y feliz tras resolver su conflicto mediante mediación" loading="lazy" />
+          <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9-9.5C1.5 7 4 4 7 4c2 0 3.5 1.5 5 3 1.5-1.5 3-3 5-3 3 0 5.5 3 4 7.5C19 16.65 12 21 12 21z" stroke-linecap="round" stroke-linejoin="round"/></svg>Acuerdos que cuidan a la familia</span>
+        </div>
+      </div>
+      <div class="quote-card">
+        <div class="qm">“</div>
+        <blockquote>Los acuerdos alcanzados ante un mediador, si son aprobados por el juez, tienen el mismo valor jurídico que una sentencia.</blockquote>
+        <cite><img src="logo-mediarfam.png" alt="MediarFam" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none" /><div><b>Equipo MediarFam</b><br>Centro de Mediación · Legalfam</div></cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS / VS JUICIO -->
+<section class="benefits" id="beneficios">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Mediación vs. Juicio</span>
+      <h2>Por qué elegir el acuerdo antes que el litigio</h2>
+      <p>Una misma situación, dos caminos muy distintos. La mediación pone el foco en las personas y en preservar el vínculo familiar.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-col col-med reveal">
+        <h3><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Con mediación</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>El acuerdo surge de las propias partes.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Sesiones en un ambiente que favorece el entendimiento.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Se evita el tiempo y el costo de un juicio.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Preserva la relación familiar a futuro.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>El acuerdo, aprobado, vale como sentencia.</li>
+        </ul>
+      </div>
+      <div class="compare-col col-jui reveal">
+        <h3><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></span>Con juicio</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>La decisión la impone un tercero (el juez).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Proceso confrontacional entre las partes.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Mayor tiempo, costo y desgaste emocional.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Suele tensar aún más el vínculo familiar.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>El resultado puede no satisfacer a nadie.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBLIGATORIA -->
+<section id="obligatoria">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Mediación previa u obligatoria</span>
+      <h2>¿Cuándo la ley exige mediar antes de demandar?</h2>
+      <p>En estas materias el tribunal derivará a las partes a un mediador que facilitará un acuerdo que ponga término al conflicto, sin necesidad de llegar a juicio.</p>
+    </div>
+    <div class="oblig-grid">
+      <div class="ocard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/></svg></div>
+        <h3>Pensión de alimentos</h3>
+        <p>Definición del monto y forma de pago para asegurar el sustento de los hijos.</p>
+      </div>
+      <div class="ocard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a3 3 0 100-6 3 3 0 000 6zM5 21a7 7 0 0114 0"/></svg></div>
+        <h3>Cuidado personal (tuición)</h3>
+        <p>Acuerdo sobre quién tendrá a cargo el cuidado directo de los hijos.</p>
+      </div>
+      <div class="ocard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V3m8 4V3M4 11h16M5 21h14a1 1 0 001-1V7a1 1 0 00-1-1H5a1 1 0 00-1 1v13a1 1 0 001 1z"/></svg></div>
+        <h3>Relación directa y regular</h3>
+        <p>Régimen de visitas del padre o madre que no tiene a los hijos bajo su cuidado.</p>
+      </div>
+    </div>
+    <div class="oblig-note reveal">
+      <strong>Importante:</strong> si las partes llegan a acuerdo y este es aprobado por el juez, tiene el mismo valor jurídico que una sentencia. Si no llegan a acuerdo, se retoma el curso normal del juicio.
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAS -->
+<section id="materias" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Materias mediables</span>
+      <h2>Qué se puede y qué no se puede mediar</h2>
+      <p>No todos los asuntos familiares son materia de mediación. Aquí lo resumimos con claridad.</p>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-col mat-yes reveal">
+        <h3><span class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sí se pueden mediar</h3>
+        <ul class="mat-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Relaciones mutuas entre los cónyuges, especialmente los alimentos que se deben.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pensión alimenticia para los hijos e hijas.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pensión compensatoria para el cónyuge que la solicita.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Cuidado personal de los hijos e hijas (tuición).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Relación directa y regular con los hijos (visitas).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Materias vinculadas al régimen de bienes del matrimonio.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Los aspectos educativos en la crianza de los hijos e hijas.</li>
+        </ul>
+      </div>
+      <div class="mat-col mat-no reveal">
+        <h3><span class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></span>No se pueden mediar</h3>
+        <ul class="mat-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Asuntos relativos al estado civil (causales de divorcio o separación judicial). Sí pueden mediarse sus <em>efectos</em>.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Declaración de interdicción.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Causas de maltrato de niños, niñas o adolescentes.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Procedimientos de adopción de menores de edad.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="wrap">
+    <div class="proceso-media reveal">
+      <div class="img-frame clip-reveal">
+        <img src="img/sesion-mediacion.jpg" alt="Sesión de mediación familiar: dos personas dialogando con la ayuda de un mediador" loading="lazy" />
+        <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h8M8 14h5M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>Diálogo guiado por un mediador imparcial</span>
+      </div>
+    </div>
+    <div class="sec-head center reveal">
+      <span class="eyebrow">El proceso paso a paso</span>
+      <h2>Cómo se desarrolla la mediación</h2>
+      <p>Un camino claro y acompañado, desde la primera sesión hasta la aprobación del acuerdo.</p>
+    </div>
+    <div class="timeline">
+      <div class="tstep"><div class="n">1</div><h3>Inicio</h3><p>Antes, al comparecer o durante el juicio: la causa puede derivarse a mediación hasta cinco días antes de la audiencia.</p></div>
+      <div class="tstep"><div class="n">2</div><h3>Sesiones</h3><p>El mediador imparcial facilita el diálogo entre las partes fuera del tribunal, buscando un acuerdo propio.</p></div>
+      <div class="tstep"><div class="n">3</div><h3>Acuerdo</h3><p>Se elabora un acta que es leída y firmada por los participantes. Cada parte recibe una copia.</p></div>
+      <div class="tstep"><div class="n">4</div><h3>Aprobación</h3><p>El acta se remite al Tribunal de Familia. Aprobada por el juez, tiene el valor de una sentencia.</p></div>
+    </div>
+    <div class="oblig-note reveal" style="margin-top:42px">
+      <strong>Duración:</strong> el proceso puede durar un máximo de 60 días desde la primera sesión, ampliable hasta por 60 días más si ambas partes están de acuerdo. <strong>Si no hay acuerdo</strong>, el mediador elabora un acta de término señalando por qué no se llegó a uno y la remite al tribunal.
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BAND -->
+<section class="parallax" id="acompanamiento">
+  <div class="parallax-overlay"></div>
+  <div class="wrap parallax-inner reveal">
+    <span class="eyebrow" style="color:var(--gold-soft)"><span style="background:var(--gold-soft)"></span>Acompañamiento humano</span>
+    <h2>Cuando las familias dialogan, los acuerdos perduran</h2>
+    <p>En MediarFam creemos que tras cada conflicto hay vínculos que vale la pena preservar. Te acompañamos a construir soluciones que cuiden a quienes más importan.</p>
+    <a href="#contacto" class="btn btn-gold">Comienza tu mediación
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <div class="faq-q"><h3>¿En qué momento se realiza la mediación?</h3><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></span></div>
+        <div class="faq-a"><p>Puede realizarse <strong>antes de interponer la acción judicial</strong> (presentando el acuerdo extrajudicial al juez para su aprobación), <strong>al comparecer al tribunal</strong> (un funcionario informa sobre la posibilidad de mediar) o <strong>durante el juicio</strong>, hasta cinco días antes de la audiencia de juicio, suspendiéndose el juicio mientras dure la mediación.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><h3>¿Cuánto dura el proceso de mediación?</h3><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></span></div>
+        <div class="faq-a"><p>Puede durar un máximo de <strong>60 días</strong> desde la primera sesión de mediación, y se podrá ampliar hasta por <strong>60 días más</strong>, siempre que ambas partes estén de acuerdo.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><h3>¿Cómo se elige al mediador?</h3><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></span></div>
+        <div class="faq-a"><p>En la <strong>mediación previa u obligatoria</strong>, a falta de acuerdo de las partes, lo designa el juez de familia de la nómina de mediadores contratados por el Ministerio de Justicia; las partes siempre pueden elegir, a su costa, un mediador del Registro de Mediadores. En la <strong>mediación voluntaria</strong>, a falta de acuerdo, lo elige el juez de familia del Registro de Mediadores del Ministerio de Justicia.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><h3>¿Cómo termina la mediación?</h3><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></span></div>
+        <div class="faq-a"><p>Si termina <strong>con acuerdo</strong>, el mediador elabora un acta que es leída y firmada por los participantes, entrega copia a cada parte y la remite al tribunal para su aprobación. Si <strong>no hay acuerdo</strong>, elabora un acta de término señalando por qué no se llegó a uno, que en lo posible firman los participantes, y la remite igualmente al tribunal.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACTO -->
+<section class="cta" id="contacto">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-grid">
+        <div>
+          <span class="eyebrow" style="color:var(--gold-soft)"><span style="background:var(--gold-soft)"></span>Da el primer paso</span>
+          <h2>Conversemos sobre tu caso, sin compromiso</h2>
+          <p>Nuestro equipo de MediarFam te orientará sobre si tu situación puede resolverse mediante mediación y cómo iniciar el proceso con el respaldo de Legalfam.</p>
+          <div class="cta-actions">
+            <a href="mailto:contacto@legalfam.cl" class="btn btn-gold">Agendar una sesión</a>
+            <a href="#mediacion" class="btn btn-light">Conocer más</a>
+          </div>
+        </div>
+        <div class="cta-card">
+          <h4>Contáctanos</h4>
+          <div class="cta-info">
+            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="M4 7l8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>contacto@legalfam.cl</div>
+            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 9 6 15 15 15a2 2 0 002-2v-2.5a1 1 0 00-.8-1l-3.5-.7a1 1 0 00-1 .4l-1 1.3A12 12 0 019.8 9l1.3-1a1 1 0 00.4-1l-.7-3.5a1 1 0 00-1-.8H7a2 2 0 00-2 2z" stroke-linejoin="round"/></svg></span>+56 2 2345 6789</div>
+            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg></span>Santiago de Chile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <img class="mark-logo" src="logo-mediarfam.png" alt="Logo MediarFam" />
+          <span>MediarFam<small>Por Legalfam</small></span>
+        </div>
+        <p class="foot-about">Centro de mediación familiar de Legalfam. Acompañamos a las familias a resolver sus conflictos a través del diálogo, con seriedad, confidencialidad y respaldo jurídico.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Mediación</h5>
+        <a href="#mediacion">Qué es</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#materias">Materias mediables</a>
+        <a href="#proceso">El proceso</a>
+      </div>
+      <div class="foot-col">
+        <h5>Información</h5>
+        <a href="#obligatoria">Mediación obligatoria</a>
+        <a href="#acompanamiento">Acompañamiento</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <a href="mailto:contacto@legalfam.cl">contacto@legalfam.cl</a>
+        <a href="#">+56 2 2345 6789</a>
+        <a href="#">Santiago de Chile</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="legal">© 2026 MediarFam · Legalfam. Todos los derechos reservados.</span>
+      <span class="by">Centro de Mediación Familiar acreditado · <b>Legalfam</b></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state + scroll progress bar (rAF-throttled, single listener)
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  let ticking = false;
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  onScroll();
+
+  // mobile menu (simple toggle of nav links)
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.querySelector('.nav-links');
+  menuBtn && menuBtn.addEventListener('click', () => {
+    const shown = navLinks.style.display === 'flex';
+    navLinks.style.display = shown ? '' : 'flex';
+    navLinks.style.position = 'absolute';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.top = '64px';
+    navLinks.style.right = '24px';
+    navLinks.style.background = '#fff';
+    navLinks.style.padding = '18px 22px';
+    navLinks.style.borderRadius = '14px';
+    navLinks.style.boxShadow = '0 24px 60px -28px rgba(13,36,56,.45)';
+  });
+
+  // ensure the hero background video autoplays and loops (browsers block muted autoplay until nudged)
+  const heroVideo = document.querySelector('video.hero-bg-video');
+  if (heroVideo && typeof heroVideo.play === 'function') {
+    heroVideo.muted = true;          // muted is required for autoplay to be allowed
+    heroVideo.defaultMuted = true;
+    heroVideo.loop = true;           // guarantee the loop
+    heroVideo.playsInline = true;
+    const tryPlay = () => { try { const p = heroVideo.play(); if (p && p.catch) p.catch(()=>{}); } catch(_){} };
+    ['loadeddata','canplay','canplaythrough'].forEach(ev => heroVideo.addEventListener(ev, tryPlay));
+    tryPlay();
+    // retry briefly in case the first frames aren't decoded yet
+    let tries = 0;
+    const retry = setInterval(() => { if (!heroVideo.paused || tries++ > 12) clearInterval(retry); else tryPlay(); }, 400);
+    // last-resort: start on the first user interaction
+    const kick = () => { tryPlay(); ['pointerdown','scroll','keydown','touchstart'].forEach(ev => window.removeEventListener(ev, kick)); };
+    ['pointerdown','scroll','keydown','touchstart'].forEach(ev => window.addEventListener(ev, kick, {once:true, passive:true}));
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal, .clip-reveal').forEach((el,i)=>{ if(el.classList.contains('reveal')) el.style.transitionDelay = (i%4*0.06)+'s'; io.observe(el); });
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+      if(!open){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // animated count-up for hero stats
+  const animateCount = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion){ el.textContent = target + suffix; return; }
+    const dur = 1500, t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ animateCount(e.target); countObs.unobserve(e.target); } });
+  }, {threshold:.6});
+  document.querySelectorAll('.num[data-count]').forEach(el => countObs.observe(el));
+
+  // timeline: draw the connecting line + pop steps when in view
+  const timeline = document.querySelector('.timeline');
+  if (timeline){
+    const tObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ timeline.classList.add('drawn'); tObs.disconnect(); } });
+    }, {threshold:0, rootMargin:'0px 0px -12% 0px'});
+    tObs.observe(timeline);
+  }
+
+  // light up the hero headline underline once loaded
+  requestAnimationFrame(() => document.querySelector('.hero.has-video')?.classList.add('lit'));
+
+  // scrollspy: highlight the nav link of the section in view
+  const navAnchors = [...document.querySelectorAll('.nav-links a')];
+  const spyTargets = navAnchors
+    .map(a => { const id = a.getAttribute('href').slice(1); const sec = document.getElementById(id); return sec ? {a, sec} : null; })
+    .filter(Boolean);
+  if (spyTargets.length){
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          navAnchors.forEach(a => a.classList.remove('active'));
+          const match = spyTargets.find(t => t.sec === e.target);
+          if (match) match.a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    spyTargets.forEach(t => spy.observe(t.sec));
+  }
+</script>
+</body>
+</html>
